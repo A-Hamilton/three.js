@@ -444,7 +444,8 @@ class Box3 {
 		// using 6 splitting planes to rule out intersections.
 		return box.max.x >= this.min.x && box.min.x <= this.max.x &&
 			box.max.y >= this.min.y && box.min.y <= this.max.y &&
-			box.max.z >= this.min.z && box.min.z <= this.max.z;
+			box.max.z >= this.min.z && box.min.z <= this.max.z &&
+			! this.isEmpty() && ! box.isEmpty();
 
 	}
 

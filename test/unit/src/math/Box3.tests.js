@@ -455,6 +455,10 @@ export default QUnit.module( 'Maths', () => {
 			assert.ok( ! b.intersectsBox( a ), 'Passed!' );
 			assert.ok( ! b.intersectsBox( c ), 'Passed!' );
 
+			const empty = new Box3( new Vector3( - 1, - 3, - 3 ), new Vector3( 1, 3, 3 ) ).expandByScalar( - 2 );
+			assert.notOk( c.intersectsBox( empty ), 'An empty box cannot intersect another box' );
+			assert.notOk( empty.intersectsBox( c ), 'An empty box as the receiver also misses' );
+
 		} );
 
 		QUnit.test( 'intersectsSphere', ( assert ) => {

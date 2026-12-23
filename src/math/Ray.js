@@ -448,6 +448,8 @@ class Ray {
 	 */
 	intersectBox( box, target ) {
 
+		if ( box.isEmpty() ) return null;
+
 		let tmin, tmax, tymin, tymax, tzmin, tzmax;
 
 		const invdirx = 1 / this.direction.x,

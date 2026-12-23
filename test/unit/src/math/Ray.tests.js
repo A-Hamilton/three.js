@@ -387,6 +387,11 @@ export default QUnit.module( 'Maths', () => {
 			f.intersectBox( box, point.copy( posInf3 ) );
 			assert.ok( point.equals( posInf3 ), 'Passed!' );
 
+			const empty = new Box3( new Vector3( - 1, - 3, - 3 ), new Vector3( 1, 3, 3 ) ).expandByScalar( - 2 );
+			assert.strictEqual( a.intersectBox( empty, point ), null, 'A ray misses an empty box' );
+			assert.notOk( a.intersectsBox( empty ), 'A ray misses an empty box' );
+			assert.ok( point.equals( posInf3 ), 'The target is unchanged' );
+
 		} );
 
 		QUnit.test( 'intersectTriangle', ( assert ) => {
