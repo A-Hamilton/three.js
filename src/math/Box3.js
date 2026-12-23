@@ -780,22 +780,21 @@ const _f2 = /*@__PURE__*/ new Vector3();
 const _center = /*@__PURE__*/ new Vector3();
 const _extents = /*@__PURE__*/ new Vector3();
 const _triangleNormal = /*@__PURE__*/ new Vector3();
-const _testAxis = /*@__PURE__*/ new Vector3();
 const _aabbAxes = [ 1, 0, 0, 0, 1, 0, 0, 0, 1 ];
 
 function satForAxes( axes, v0, v1, v2, extents ) {
 
 	for ( let i = 0, j = axes.length - 3; i <= j; i += 3 ) {
 
-		_testAxis.fromArray( axes, i );
-		// project the aabb onto the separating axis
-		const r = extents.x * Math.abs( _testAxis.x ) + extents.y * Math.abs( _testAxis.y ) + extents.z * Math.abs( _testAxis.z );
-		// project all 3 vertices of the triangle onto the separating axis
-		const p0 = v0.dot( _testAxis );
-		const p1 = v1.dot( _testAxis );
-		const p2 = v2.dot( _testAxis );
-		// actual test, basically see if either of the most extreme of the triangle points intersects r
-		if ( Math.max( - Math.max( p0, p1, p2 ), Math.min( p0, p1, p2 ) ) > r ) {
+		const x = axes[ i ], y = axes[ i + 1 ], z = axes[ i + 2 ];
+
+		// project the aabb and all three triangle vertices onto the axis
+		const r = extents.x * Math.abs( x ) + extents.y * Math.abs( y ) + extents.z * Math.abs( z );
+		const p0 = v0.x * x + v0.y * y + v0.z * z;
+		const p1 = v1.x * x + v1.y * y + v1.z * z;
+		const p2 = v2.x * x + v2.y * y + v2.z * z;
+
+		if ( ( p0 < - r && p1 < - r && p2 < - r ) || ( p0 > r && p1 > r && p2 > r ) ) {
 
 			// points of the projected triangle are outside the projected half-length of the aabb
 			// the axis is separating and we can exit
